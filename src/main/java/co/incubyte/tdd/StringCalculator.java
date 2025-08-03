@@ -1,5 +1,7 @@
 package co.incubyte.tdd;
 
 public class StringCalculator {
-    //StringCalculator code comes here...
+    public int add(String inputNumber) {
+        return 0;
+    }
 }

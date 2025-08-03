@@ -1,5 +1,22 @@
 package co.incubyte.tdd;
 
+import org.junit.jupiter.api.Test;
+
+import static org.hamcrest.CoreMatchers.is;
+import static org.hamcrest.CoreMatchers.equalTo;
+import static org.hamcrest.MatcherAssert.assertThat;
+
 public class StringCalculatorTest {
-    //StringCalculator unit testcases comes here...
+
+    //requirement-1
+    @Test
+    public void toReturnZeroAsSumWhenTheInputIsAnEmptyString() {
+
+        StringCalculator stringCalculator = new StringCalculator();
+        int zero = 0;
+
+        int sumWhenTheInputIsAnEmptyString = stringCalculator.add("");
+
+        assertThat(sumWhenTheInputIsAnEmptyString, is(equalTo(zero)));
+    }
 }

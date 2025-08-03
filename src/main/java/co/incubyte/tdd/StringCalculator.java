@@ -6,7 +6,7 @@ public class StringCalculator {
 
         if (inputNumbers.isEmpty()) return 0;
 
-        String[] digits = inputNumbers.split(",");
+        String[] digits = inputNumbers.split(",|\n");
         for (String digit : digits)
         {
             sumOfNumbers += Integer.parseInt(digit);

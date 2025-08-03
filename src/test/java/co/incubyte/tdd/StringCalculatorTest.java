@@ -60,4 +60,16 @@ public class StringCalculatorTest {
             assertThat(sumOfOneTwoAndTwo, is(equalTo(five)));
         }
     }
+
+    @Nested
+    class RequirementThreeTest {
+        @Test
+        public void toReturnTheSumWhenTheInputsContainNewLineDelimiter() {
+            StringCalculator stringCalculator = new StringCalculator();
+
+            int sumOfOneTwoAndTwo = stringCalculator.add("1,2\n2");
+
+            assertThat(sumOfOneTwoAndTwo, is(equalTo(five)));
+        }
+    }
 }

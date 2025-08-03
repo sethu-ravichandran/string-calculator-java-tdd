@@ -19,4 +19,15 @@ public class StringCalculatorTest {
 
         assertThat(sumWhenTheInputIsAnEmptyString, is(equalTo(zero)));
     }
+
+    @Test
+    public void toReturnTheNumberItselfAsSumWhenTheInputIsASingleNumber() {
+
+        StringCalculator stringCalculator = new StringCalculator();
+        int five = 5;
+
+        int sumWhenTheInputIsFive = stringCalculator.add("5");
+
+        assertThat(sumWhenTheInputIsFive, is(equalTo(five)));
+    }
 }

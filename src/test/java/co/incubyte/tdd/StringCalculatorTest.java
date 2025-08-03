@@ -30,4 +30,14 @@ public class StringCalculatorTest {
 
         assertThat(sumWhenTheInputIsFive, is(equalTo(five)));
     }
+
+    @Test
+    public void toReturnTheSumWhenTheInputsAreTwoNumbers() {
+        StringCalculator stringCalculator = new StringCalculator();
+        int five = 5;
+
+        int sumOfTwoAndThree = stringCalculator.add("2,3");
+
+        assertThat(sumOfTwoAndThree, is(equalTo(five)));
+    }
 }

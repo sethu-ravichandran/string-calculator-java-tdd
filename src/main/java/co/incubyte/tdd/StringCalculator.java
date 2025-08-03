@@ -1,9 +1,17 @@
 package co.incubyte.tdd;
 
 public class StringCalculator {
-    public int add(String inputNumber) {
-        if (inputNumber.isEmpty()) return 0;
+    public int add(String inputNumbers) {
+        int sumOfNumbers = 0;
 
-        return Integer.parseInt(inputNumber);
+        if (inputNumbers.isEmpty()) return 0;
+
+        String[] digits = inputNumbers.split(",");
+        for (String digit : digits)
+        {
+            sumOfNumbers += Integer.parseInt(digit);
+        }
+
+        return sumOfNumbers;
     }
 }

@@ -19,7 +19,7 @@ public class StringCalculatorTest {
     @Nested
     class RequirementOneTest {
         @Test
-        public void toReturnZeroAsSumWhenTheInputIsAnEmptyString() {
+        public void toReturnZeroAsSumWhenTheInputContainsAnEmptyString() {
 
             StringCalculator stringCalculator = new StringCalculator();
             int zero = 0;
@@ -30,7 +30,7 @@ public class StringCalculatorTest {
         }
 
         @Test
-        public void toReturnTheNumberItselfAsSumWhenTheInputIsASingleNumber() {
+        public void toReturnTheNumberItselfAsSumWhenTheInputContainsASingleNumber() {
 
             StringCalculator stringCalculator = new StringCalculator();
 
@@ -40,7 +40,7 @@ public class StringCalculatorTest {
         }
 
         @Test
-        public void toReturnTheSumWhenTheInputsAreTwoNumbers() {
+        public void toReturnTheSumWhenTheInputContainsTwoNumbers() {
             StringCalculator stringCalculator = new StringCalculator();
 
             int sumOfTwoAndThree = stringCalculator.add("2,3");
@@ -52,7 +52,7 @@ public class StringCalculatorTest {
     @Nested
     class RequirementTwoTest {
         @Test
-        public void toReturnTheSumWhenTheInputsAreMultipleNumbers(){
+        public void toReturnTheSumWhenTheInputContainsMultipleNumbers(){
             StringCalculator stringCalculator = new StringCalculator();
 
             int sumOfOneTwoAndTwo = stringCalculator.add("1,2,2");
@@ -64,10 +64,22 @@ public class StringCalculatorTest {
     @Nested
     class RequirementThreeTest {
         @Test
-        public void toReturnTheSumWhenTheInputsContainNewLineDelimiter() {
+        public void toReturnTheSumWhenTheInputContainsNewLineDelimiter() {
             StringCalculator stringCalculator = new StringCalculator();
 
             int sumOfOneTwoAndTwo = stringCalculator.add("1,2\n2");
+
+            assertThat(sumOfOneTwoAndTwo, is(equalTo(five)));
+        }
+    }
+
+    @Nested
+    class RequirementFourTest {
+        @Test
+        public void toReturnTheSumWhenTheInputContainsCustomDelimiter() {
+            StringCalculator stringCalculator = new StringCalculator();
+
+            int sumOfOneTwoAndTwo = stringCalculator.add("//;\n1;2;2");
 
             assertThat(sumOfOneTwoAndTwo, is(equalTo(five)));
         }

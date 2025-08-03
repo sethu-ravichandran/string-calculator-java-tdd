@@ -113,4 +113,14 @@ public class StringCalculatorTest {
             assertThat(sumOfFiveAndThousandTwo, is(equalTo(five)));
         }
     }
+
+    @Nested
+    class RequirementEightTest {
+        @Test
+        public void toReturnTheSumWhenTheInputContainsMultipleCustomDelimiters(){
+            int sumOfFiveAndThousandTwo = stringCalculator.add("//[*][%]\n1*2%2");
+
+            assertThat(sumOfFiveAndThousandTwo, is(equalTo(five)));
+        }
+    }
 }

@@ -1,10 +1,13 @@
 package co.incubyte.tdd;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.regex.Pattern;
 
 public class StringCalculator {
     public int add(String inputNumbers) {
         int sumOfNumbers = 0;
+        List<Integer> negativeNumbers = new ArrayList<>();
 
         if (inputNumbers.isEmpty()) return 0;
 
@@ -19,7 +22,14 @@ public class StringCalculator {
         String[] digits = inputNumbers.split(delimiter);
         for (String digit : digits)
         {
-            sumOfNumbers += Integer.parseInt(digit);
+            int number = Integer.parseInt(digit);
+            if (number < 0) negativeNumbers.add(number);
+            sumOfNumbers += number;
+        }
+
+        if (!negativeNumbers.isEmpty())
+        {
+            throw new IllegalArgumentException("Input should not contain a negative number : " + negativeNumbers);
         }
 
         return sumOfNumbers;

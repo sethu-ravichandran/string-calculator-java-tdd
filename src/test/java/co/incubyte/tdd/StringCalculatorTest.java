@@ -7,13 +7,17 @@ import org.junit.jupiter.api.Nested;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.equalTo;
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class StringCalculatorTest {
     static int five;
+    static StringCalculator stringCalculator;
 
     @BeforeAll
     public static void beforeAll() {
         five = 5;
+        stringCalculator = new StringCalculator();
     }
 
     @Nested
@@ -21,7 +25,6 @@ public class StringCalculatorTest {
         @Test
         public void toReturnZeroAsSumWhenTheInputContainsAnEmptyString() {
 
-            StringCalculator stringCalculator = new StringCalculator();
             int zero = 0;
 
             int sumWhenTheInputIsAnEmptyString = stringCalculator.add("");
@@ -32,8 +35,6 @@ public class StringCalculatorTest {
         @Test
         public void toReturnTheNumberItselfAsSumWhenTheInputContainsASingleNumber() {
 
-            StringCalculator stringCalculator = new StringCalculator();
-
             int sumWhenTheInputIsFive = stringCalculator.add("5");
 
             assertThat(sumWhenTheInputIsFive, is(equalTo(five)));
@@ -41,7 +42,6 @@ public class StringCalculatorTest {
 
         @Test
         public void toReturnTheSumWhenTheInputContainsTwoNumbers() {
-            StringCalculator stringCalculator = new StringCalculator();
 
             int sumOfTwoAndThree = stringCalculator.add("2,3");
 
@@ -53,7 +53,6 @@ public class StringCalculatorTest {
     class RequirementTwoTest {
         @Test
         public void toReturnTheSumWhenTheInputContainsMultipleNumbers(){
-            StringCalculator stringCalculator = new StringCalculator();
 
             int sumOfOneTwoAndTwo = stringCalculator.add("1,2,2");
 
@@ -65,7 +64,6 @@ public class StringCalculatorTest {
     class RequirementThreeTest {
         @Test
         public void toReturnTheSumWhenTheInputContainsNewLineDelimiter() {
-            StringCalculator stringCalculator = new StringCalculator();
 
             int sumOfOneTwoAndTwo = stringCalculator.add("1,2\n2");
 
@@ -77,11 +75,22 @@ public class StringCalculatorTest {
     class RequirementFourTest {
         @Test
         public void toReturnTheSumWhenTheInputContainsCustomDelimiter() {
-            StringCalculator stringCalculator = new StringCalculator();
 
             int sumOfOneTwoAndTwo = stringCalculator.add("//;\n1;2;2");
 
             assertThat(sumOfOneTwoAndTwo, is(equalTo(five)));
+        }
+    }
+
+    @Nested
+    class RequirementFiveTest {
+        @Test
+        public void toThrowExceptionWhenTheInputContainsNegativeNumbers(){
+            Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+                stringCalculator.add("1,-2,-2");
+            });
+
+            assertTrue(exception.getMessage().contains("-2"));
         }
     }
 }

@@ -23,8 +23,10 @@ public class StringCalculator {
         for (String digit : digits)
         {
             int number = Integer.parseInt(digit);
+
             if (number < 0) negativeNumbers.add(number);
-            sumOfNumbers += number;
+
+            if (number <= 1000) sumOfNumbers += number;
         }
 
         if (!negativeNumbers.isEmpty())

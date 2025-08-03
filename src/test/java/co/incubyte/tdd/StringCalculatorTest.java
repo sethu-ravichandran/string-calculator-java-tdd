@@ -93,4 +93,14 @@ public class StringCalculatorTest {
             assertTrue(exception.getMessage().contains("-2"));
         }
     }
+
+    @Nested
+    class RequirementSixTest {
+        @Test
+        public void toIgnoreTheNumbersWhichAreGreaterThanThousand(){
+            int sumOfFiveAndThousandTwo = stringCalculator.add("5,1002");
+
+            assertThat(sumOfFiveAndThousandTwo, is(equalTo(five)));
+        }
+    }
 }

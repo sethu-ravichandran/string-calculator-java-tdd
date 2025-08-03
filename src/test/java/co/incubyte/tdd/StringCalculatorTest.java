@@ -108,9 +108,9 @@ public class StringCalculatorTest {
     class RequirementSevenTest {
         @Test
         public void toReturnTheSumWhenTheInputContainsCustomDelimiterOfCustomLength(){
-            int sumOfFiveAndThousandTwo = stringCalculator.add("//[***]\n1***2***2");
+            int sumOfOneTwoAndTwo = stringCalculator.add("//[***]\n1***2***2");
 
-            assertThat(sumOfFiveAndThousandTwo, is(equalTo(five)));
+            assertThat(sumOfOneTwoAndTwo, is(equalTo(five)));
         }
     }
 
@@ -118,9 +118,19 @@ public class StringCalculatorTest {
     class RequirementEightTest {
         @Test
         public void toReturnTheSumWhenTheInputContainsMultipleCustomDelimiters(){
-            int sumOfFiveAndThousandTwo = stringCalculator.add("//[*][%]\n1*2%2");
+            int sumOfOneTwoAndTwo = stringCalculator.add("//[*][%]\n1*2%2");
 
-            assertThat(sumOfFiveAndThousandTwo, is(equalTo(five)));
+            assertThat(sumOfOneTwoAndTwo, is(equalTo(five)));
+        }
+    }
+
+    @Nested
+    class RequirementNineTest {
+        @Test
+        public void toReturnTheSumWhenTheInputContainsMultipleCustomDelimitersOfCustomLength(){
+            int sumOfOneTwoAndTwo = stringCalculator.add("//[**][%%]\n1**2%%2");
+
+            assertThat(sumOfOneTwoAndTwo, is(equalTo(five)));
         }
     }
 }
